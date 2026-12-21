@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Report Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>window.__SRS_TOKEN__ = "__SRS_APP_TOKEN__";</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-mark">SR</div>
+        <div>
+          <div class="brand-name">Social Report Studio</div>
+          <div class="brand-sub" data-i18n="app_sub">Instagram & Telegram Reporting</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="new" id="nav-new">📝 <span data-i18n="nav_new">New Report</span></button>
+        <button class="nav-btn" data-view="accounts" id="nav-accounts">🔐 <span data-i18n="nav_accounts">Accounts</span></button>
+        <button class="nav-btn" data-view="preview" id="nav-preview">📊 <span data-i18n="nav_preview">Preview & Export</span></button>
+        <button class="nav-btn" data-view="history" id="nav-history">🗂 <span data-i18n="nav_history">History & Templates</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="lang-btn" id="btn-toggle-lang" data-i18n="lang_toggle">العربية</button>
+        <a class="mdlj-card" id="link-mdlj-labs" href="https://mdlj.me/" title="MDLJ Labs — Technology, Systems &amp; Digital Solutions (https://mdlj.me)">
+          <img src="/static/assets/mdlj-logo-mark.svg" alt="MDLJ Labs" class="mdlj-logo" width="32" height="32">
+          <div class="mdlj-card-info" dir="ltr">
+            <span class="mdlj-micro" data-i18n="built_by">Built by</span>
+            <span class="mdlj-word">MDLJ <span class="mdlj-labs">Labs</span></span>
+            <span class="mdlj-url">mdlj.me ↗</span>
+          </div>
+        </a>
+        <div class="ver-line">
+          <span>Social Report Studio</span>
+          <span class="ver-pill" id="ver-badge">v1.0.1</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-pane">
+      <!-- VIEW 1: NEW REPORT -->
+      <section class="view active" id="view-new">
+        <div class="view-header">
+          <h1 data-i18n="nav_new">New Report</h1>
+          <p data-i18n="pages_hint">Paste one or more Instagram or public Telegram links (one per line). Combine both platforms in a single campaign report.</p>
+        </div>
+
+        <div class="tip-bar" data-i18n="tip_work_acct">
+          Tip: For Instagram, use a dedicated work account and complete any 2FA verification in the browser window that opens.
+        </div>
+
+        <!-- Step 1: Pages -->
+        <div class="card">
+          <h2 data-i18n="sec_pages">1. Pages to Report</h2>
+          <textarea id="inp-pages" placeholder="https://www.instagram.com/iftiradiya&#10;https://t.me/moltaqae3lam"></textarea>
+          <div class="row-inline" style="margin-top:8px">
+            <button class="btn btn-ghost btn-sm" id="btn-save-fav">⭐ <span data-i18n="add_fav">Save to Favorites</span></button>
+            <span class="spacer"></span>
+            <span class="hint" style="margin:0" id="fav-label" data-i18n="favorites">Saved Favorites</span>
+          </div>
+          <div class="chip-row" id="favorites-chips"></div>
+        </div>
+
+        <!-- Step 2: Time Frame -->
+        <div class="card">
+          <h2 data-i18n="sec_timeframe">2. Time Frame & Account</h2>
+          <div class="chip-row">
+            <button class="chip" data-preset="7d" data-i18n="preset_7d">Last 7 days</button>
+            <button class="chip" data-preset="14d" data-i18n="preset_14d">Last 14 days</button>
+            <button class="chip" data-preset="30d" data-i18n="preset_30d">Last 30 days</button>
+            <button class="chip" data-preset="this_month" data-i18n="preset_this_m">This month</button>
+            <button class="chip" data-preset="prev_month" data-i18n="preset_prev_m">Last month</button>
+          </div>
+          <div class="grid-4">
+            <div>
+              <label data-i18n="date_from">From Date</label>
+              <input type="date" id="inp-from">
+            </div>
+            <div>
+              <label data-i18n="date_to">To Date</label>
+              <input type="date" id="inp-to">
+            </div>
+            <div>
+              <label data-i18n="timezone">Timezone</label>
+              <select id="inp-tz"></select>
+            </div>
+            <div>
+              <label data-i18n="ig_account">Instagram Account</label>
+              <select id="inp-ig-account"></select>
+            </div>
+          </div>
+          <div class="row-inline" style="margin-top:12px">
+            <div style="width:180px">
+              <label data-i18n="max_posts">Max Posts / Page</label>
+              <input type="number" id="inp-max-posts" value="250" min="1" max="2000">
+            </div>
+            <label class="check-pill" style="margin-top:18px">
+              <input type="checkbox" id="inp-dl-thumbs" checked>
+              <span data-i18n="download_thumbs">Download thumbnails for gallery</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Optional Filters -->
+        <div class="card">
+          <h2 data-i18n="sec_filters">3. Filters (Optional)</h2>
+          <div class="grid-2">
+            <div>
+              <label data-i18n="hashtags">Hashtags (comma separated)</label>
+              <input type="text" id="inp-hashtags" placeholder="#دفاعا_عن_الوجود, #الأحد_نازلين">
+            </div>
+            <div>
+              <label data-i18n="hashtag_mode">Match Mode</label>
+              <select id="inp-ht-mode">
+                <option value="any" data-i18n="any_tag">Match ANY tag</option>
+                <option value="all" data-i18n="all_tags">Match ALL tags</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="exc_hashtags">Exclude hashtags (comma separated)</label>
+              <input type="text" id="inp-exc-hashtags" placeholder="#إعلان">
+            </div>
+            <div>
+              <label data-i18n="kw_mode">Keyword Mode</label>
+              <select id="inp-kw-mode">
+                <option value="any" data-i18n="any_tag">Match ANY keyword</option>
+                <option value="all" data-i18n="all_tags">Match ALL keywords</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="inc_kw">Include keywords (comma separated)</label>
+              <input type="text" id="inp-inc-kw" placeholder="رياض الصلح, السيادة">
+            </div>
+            <div>
+              <label data-i18n="exc_kw">Exclude keywords (comma separated)</label>
+              <input type="text" id="inp-exc-kw">
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:12px">
+            <div>
+              <label data-i18n="min_views">Min Views</label>
+              <input type="number" id="inp-min-views" value="0" min="0">
+            </div>
+            <div>
+              <label data-i18n="min_interactions">Min Interactions</label>
+              <input type="number" id="inp-min-inter" value="0" min="0">
+            </div>
+            <div>
+              <label data-i18n="top_n">Top N Posts</label>
+              <input type="number" id="inp-top-n" value="10" min="3" max="50">
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label data-i18n="content_types">Content Types</label>
+            <div class="row-inline" id="content-types-row">
+              <label class="check-pill"><input type="checkbox" class="ct-chk" value="reel" checked> Reels</label>
+              <label class="check-pill"><input type="checkbox" class="ct-chk" value="video" checked> Videos</label>
+              <label class="check-pill"><input type="checkbox" class="ct-chk" value="photo" checked> Photos</label>
+              <label class="check-pill"><input type="checkbox" class="ct-chk" value="carousel" checked> Carousels</label>
+              <label class="check-pill"><input type="checkbox" class="ct-chk" value="text" checked> Text</label>
+              <label class="check-pill"><input type="checkbox" class="ct-chk" value="audio" checked> Audio</label>
+            </div>
+          </div>
+          <div class="row-inline" style="margin-top:10px">
+            <label class="check-pill"><input type="checkbox" id="inp-ar-norm" checked> <span data-i18n="arabic_norm">Smart Arabic normalization</span></label>
+            <label class="check-pill"><input type="checkbox" id="inp-pinned"> <span data-i18n="inc_pinned">Include pinned posts</span></label>
+          </div>
+        </div>
+
+        <!-- Step 4: Branding, Language & Sections -->
+        <div class="card">
+          <h2 data-i18n="sec_brand">4. Branding, Language & Sections</h2>
+          <div class="grid-2">
+            <div>
+              <label data-i18n="report_title">Report Title</label>
+              <input type="text" id="inp-title" value="Social Media Performance Report">
+            </div>
+            <div>
+              <label data-i18n="report_subtitle">Subtitle (optional)</label>
+              <input type="text" id="inp-subtitle" placeholder="Weekly / Campaign Coverage">
+            </div>
+            <div>
+              <label data-i18n="org_name">Organization / Team Name (optional)</label>
+              <input type="text" id="inp-org">
+            </div>
+            <div>
+              <label data-i18n="prepared_by">Prepared By (optional)</label>
+              <input type="text" id="inp-prepared">
+            </div>
+          </div>
+          <div class="grid-4" style="margin-top:12px">
+            <div>
+              <label data-i18n="report_lang">Report Language</label>
+              <select id="inp-rep-lang">
+                <option value="ar">العربية (RTL)</option>
+                <option value="en">English (LTR)</option>
+                <option value="bilingual">Bilingual (AR / EN)</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="page_size">Paper Size</label>
+              <select id="inp-page-size">
+                <option value="A4">A4</option>
+                <option value="Letter">US Letter</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="gallery_cols">Gallery Columns</label>
+              <select id="inp-gal-cols">
+                <option value="2">2 Columns</option>
+                <option value="3" selected>3 Columns</option>
+                <option value="4">4 Columns</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="logo">Organization Logo</label>
+              <div class="row-inline">
+                <button class="btn btn-ghost btn-sm" id="btn-pick-logo" data-i18n="choose_logo">Upload Logo…</button>
+                <button class="btn btn-ghost btn-sm" id="btn-clear-logo" data-i18n="clear_logo">Clear</button>
+              </div>
+              <div class="hint" id="logo-status" style="margin-top:4px"></div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label data-i18n="palette">Color Theme</label>
+            <div class="palette-grid" id="palette-grid"></div>
+          </div>
+          <div style="margin-top:12px">
+            <label data-i18n="sections_lbl">Include Sections</label>
+            <div class="row-inline" id="sections-row">
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="cover" checked> Cover</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="kpis" checked> KPIs</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="insights" checked> Insights</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="charts" checked> Charts</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="heatmap" checked> Heatmap</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="hashtags" checked> Hashtags</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="daily_table" checked> Daily Table</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="top_posts" checked> Top 10</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="all_posts_table"> All Posts Table</label>
+              <label class="check-pill"><input type="checkbox" class="sec-chk" value="gallery" checked> Thumbnails Gallery</label>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label data-i18n="footer_note">Custom Footer / Methodology Note (optional)</label>
+            <input type="text" id="inp-footer-note">
+          </div>
+
+          <div class="action-bar">
+            <button class="btn btn-primary" id="btn-start-job">🚀 <span data-i18n="start_btn">Collect Data & Generate Preview</span></button>
+            <button class="btn btn-ghost" id="btn-save-tpl">💾 <span data-i18n="save_tpl_btn">Save as Template</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ACCOUNTS -->
+      <section class="view" id="view-accounts">
+        <div class="view-header">
+          <h1 data-i18n="acct_title">Connected Accounts</h1>
+          <p data-i18n="acct_sub">Telegram public channels need no login. Sign in to Instagram once via a real browser window — your session is saved locally on this PC.</p>
+        </div>
+        <div class="card">
+          <div class="row-inline">
+            <input type="text" id="inp-acct-label" placeholder="Work Instagram Account" style="max-width:300px">
+            <button class="btn btn-primary" id="btn-ig-login">🔑 <span data-i18n="ig_login_btn">Open Instagram Login Window</span></button>
+          </div>
+          <div class="hint" style="margin-top:8px" id="browser-info"></div>
+        </div>
+        <div class="card" id="accounts-list"></div>
+      </section>
+
+      <!-- VIEW 3: PREVIEW & EXPORT -->
+      <section class="view" id="view-preview" style="max-width:none">
+        <div class="view-header row-inline">
+          <div>
+            <h1 data-i18n="preview_title">Live Report Preview & Export</h1>
+            <p id="preview-job-meta"></p>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-preview">🔄 <span data-i18n="refresh_preview">Refresh Preview</span></button>
+        </div>
+
+        <div class="preview-layout">
+          <div class="preview-controls">
+            <div class="card">
+              <h2 data-i18n="export_box_title">Name & Export Report</h2>
+              <div>
+                <label data-i18n="report_title">Report Title</label>
+                <input type="text" id="exp-title">
+              </div>
+              <div style="margin-top:10px">
+                <label data-i18n="filename_tpl">File Name (supports {page}, {from}, {to}, {date})</label>
+                <input type="text" id="exp-filename" value="{page}_{from}_to_{to}">
+              </div>
+              <div style="margin-top:10px">
+                <label data-i18n="output_folder">Output Folder</label>
+                <div class="row-inline">
+                  <input type="text" id="exp-dir" style="flex:1">
+                  <button class="btn btn-ghost btn-sm" id="btn-browse-dir" data-i18n="browse">Browse…</button>
+                </div>
+              </div>
+              <div style="margin-top:12px">
+                <label data-i18n="formats_lbl">Export Formats</label>
+                <div class="row-inline">
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="pdf" checked> PDF</label>
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="docx" checked> DOCX</label>
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="xlsx" checked> XLSX</label>
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="pptx" checked> PPTX</label>
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="html" checked> HTML</label>
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="csv"> CSV</label>
+                  <label class="check-pill"><input type="checkbox" class="fmt-chk" value="json"> JSON</label>
+                </div>
+              </div>
+              <div style="margin-top:14px" class="row-inline">
+                <button class="btn btn-accent" id="btn-export" style="width:100%;justify-content:center">⬇ <span data-i18n="export_btn">Export Selected Formats</span></button>
+              </div>
+              <div class="row-inline" style="margin-top:8px">
+                <button class="btn btn-ghost btn-sm" id="btn-open-exp-dir" style="width:100%;justify-content:center">📂 <span data-i18n="open_folder">Open Folder</span></button>
+              </div>
+              <div class="export-results" id="export-results"></div>
+            </div>
+
+            <div class="card">
+              <div class="row-inline" style="margin-bottom:8px">
+                <h2 style="margin:0" data-i18n="customizer_title">Customize Scope & Filters (Offline)</h2>
+                <span class="spacer"></span>
+                <span class="match-badge" id="match-badge">—</span>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label data-i18n="date_from">From Date</label>
+                  <input type="date" id="exp-from">
+                </div>
+                <div>
+                  <label data-i18n="date_to">To Date</label>
+                  <input type="date" id="exp-to">
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-exp-full-range" style="margin-top:6px" data-i18n="full_range">Full Range</button>
+
+              <div style="margin-top:10px">
+                <label data-i18n="hashtags">Hashtags (comma separated)</label>
+                <div class="row-inline">
+                  <input type="text" id="exp-hashtags" placeholder="#دفاعا_عن_الوجود" style="flex:1">
+                  <select id="exp-ht-mode" style="width:92px">
+                    <option value="any">ANY</option>
+                    <option value="all">ALL</option>
+                  </select>
+                </div>
+                <div class="hint" style="margin:5px 0 2px 0" data-i18n="found_tags">Hashtags found in posts:</div>
+                <div class="chip-row" id="exp-hashtag-suggestions" style="margin:2px 0 0 0"></div>
+              </div>
+
+              <div style="margin-top:10px">
+                <label data-i18n="exc_hashtags">Exclude hashtags</label>
+                <input type="text" id="exp-exc-hashtags">
+              </div>
+
+              <div style="margin-top:10px">
+                <label data-i18n="inc_kw">Include keywords (comma separated)</label>
+                <div class="row-inline">
+                  <input type="text" id="exp-inc-kw" placeholder="رياض الصلح, السيادة" style="flex:1">
+                  <select id="exp-kw-mode" style="width:92px">
+                    <option value="any">ANY</option>
+                    <option value="all">ALL</option>
+                  </select>
+                </div>
+                <div class="hint" style="margin:5px 0 2px 0" data-i18n="suggested_kw">Suggested keywords from posts:</div>
+                <div class="chip-row" id="exp-kw-suggestions" style="margin:2px 0 0 0"></div>
+              </div>
+
+              <div style="margin-top:10px">
+                <label data-i18n="exc_kw">Exclude keywords</label>
+                <input type="text" id="exp-exc-kw">
+              </div>
+
+              <div id="exp-pages-wrap" style="margin-top:10px;display:none">
+                <label data-i18n="pages_filter_lbl">Include Pages</label>
+                <div class="row-inline" id="exp-pages-list"></div>
+              </div>
+
+              <div style="margin-top:10px">
+                <label data-i18n="content_types">Content Types</label>
+                <div class="row-inline" id="exp-types-list"></div>
+              </div>
+
+              <div class="grid-3" style="margin-top:10px">
+                <div>
+                  <label data-i18n="min_views">Min Views</label>
+                  <input type="number" id="exp-min-views" value="0" min="0">
+                </div>
+                <div>
+                  <label data-i18n="min_interactions">Min Interact.</label>
+                  <input type="number" id="exp-min-inter" value="0" min="0">
+                </div>
+                <div>
+                  <label data-i18n="top_n">Top N</label>
+                  <input type="number" id="exp-top-n" value="10" min="3" max="50">
+                </div>
+              </div>
+
+              <div class="row-inline" style="margin-top:8px">
+                <label class="check-pill"><input type="checkbox" id="exp-ar-norm" checked> <span data-i18n="arabic_norm">Arabic normalization</span></label>
+                <label class="check-pill"><input type="checkbox" id="exp-pinned"> <span data-i18n="inc_pinned">Pinned</span></label>
+              </div>
+
+              <div style="margin-top:10px">
+                <label data-i18n="sections_lbl">Include Sections</label>
+                <div class="row-inline" id="exp-sections-row">
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="cover" checked> Cover</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="kpis" checked> KPIs</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="insights" checked> Insights</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="charts" checked> Charts</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="heatmap" checked> Heatmap</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="hashtags" checked> Hashtags</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="daily_table" checked> Daily</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="top_posts" checked> Top N</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="all_posts_table"> All Posts</label>
+                  <label class="check-pill"><input type="checkbox" class="exp-sec-chk" value="gallery" checked> Gallery</label>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top:10px">
+                <div>
+                  <label data-i18n="report_lang">Report Language</label>
+                  <select id="exp-lang">
+                    <option value="ar">العربية (RTL)</option>
+                    <option value="en">English (LTR)</option>
+                    <option value="bilingual">Bilingual (AR / EN)</option>
+                  </select>
+                </div>
+                <div>
+                  <label data-i18n="palette">Color Theme</label>
+                  <select id="exp-palette"></select>
+                </div>
+                <div>
+                  <label data-i18n="page_size">Paper Size</label>
+                  <select id="exp-page-size">
+                    <option value="A4">A4</option>
+                    <option value="Letter">US Letter</option>
+                  </select>
+                </div>
+                <div>
+                  <label data-i18n="gallery_cols">Gallery Cols</label>
+                  <select id="exp-gal-cols">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row-inline" style="margin-top:12px">
+                <button class="btn btn-primary btn-sm" id="btn-apply-tweaks" style="flex:1;justify-content:center">✨ <span data-i18n="apply_filters">Apply & Update Preview</span></button>
+                <button class="btn btn-ghost btn-sm" id="btn-reset-filters" data-i18n="reset_filters">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-frame-wrap">
+            <iframe id="preview-frame" class="preview-frame" sandbox="allow-scripts allow-popups"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: HISTORY & TEMPLATES -->
+      <section class="view" id="view-history">
+        <div class="view-header row-inline">
+          <div>
+            <h1 data-i18n="history_title">Report History & Saved Templates</h1>
+            <p data-i18n="history_sub">Re-open any previous dataset offline to tweak colors, titles, filters, or export new formats without re-scraping.</p>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-cache">🧹 <span data-i18n="clear_cache">Clear Thumbnail Cache</span></button>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="templates_hdr">Saved Templates</h2>
+          <div id="templates-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="jobs_hdr">Collected Reports (Offline Cache)</h2>
+          <div id="jobs-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Live Progress Drawer -->
+  <div class="progress-drawer" id="progress-drawer">
+    <div class="row-inline">
+      <strong id="prog-title">Collecting data…</strong>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="btn-pause-job" data-i18n="pause">Pause</button>
+      <button class="btn btn-danger btn-sm" id="btn-cancel-job" data-i18n="cancel">Cancel</button>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="prog-msg" id="prog-msg">Starting...</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

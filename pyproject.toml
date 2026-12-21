@@ -1,0 +1,9 @@
+[project]
+name = "social-report-studio"
+version = "1.0.1"
+description = "Zero-code Windows desktop tool for Instagram & Telegram campaign/page analytics and multi-format reporting"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

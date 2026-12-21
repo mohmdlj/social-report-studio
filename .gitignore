@@ -1,0 +1,29 @@
+# Build & packaging artifacts (binaries go to GitHub Releases)
+dist/
+build/work/
+*.pkg
+*.toc
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local secrets & user session data
+.env
+*.pem
+*.key
+sessions/
+cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+app.log
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
