@@ -2,11 +2,12 @@
 
 A zero-code Windows desktop tool for non-technical colleagues to generate modern, visual social media reports from **Instagram** (with saved in-app login) and **public Telegram channels**.
 
-## Quick-Start Tutorial
+## Quick-Start Tutorials (English & العربية)
 
 ![Social Report Studio Tutorial](docs/SocialReportStudio_Tutorial.gif)
 
-- 🎬 **[Download / Watch Full Narrated HD Video Tutorial (MP4, 2.2 MB)](docs/SocialReportStudio_Tutorial.mp4)**
+- 🎬 **English:** [Watch / Download HD Video Tutorial (MP4, 2.2 MB)](docs/SocialReportStudio_Tutorial.mp4) · [GIF](docs/SocialReportStudio_Tutorial.gif)
+- 🎬 **العربية (Arabic):** [مشاهدة / تحميل الفيديو التعليمي بالعربية (MP4, 2.8 MB)](docs/SocialReportStudio_Tutorial_AR.mp4) · [GIF](docs/SocialReportStudio_Tutorial_AR.gif)
 - ⬇️ **[Download Windows Installer & Portable ZIP (`v1.0.1`)](https://github.com/mohmdlj/social-report-studio/releases/tag/v1.0.1)**
 
 ## Features
