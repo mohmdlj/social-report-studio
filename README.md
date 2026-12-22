@@ -2,6 +2,13 @@
 
 A zero-code Windows desktop tool for non-technical colleagues to generate modern, visual social media reports from **Instagram** (with saved in-app login) and **public Telegram channels**.
 
+## Quick-Start Tutorial
+
+![Social Report Studio Tutorial](docs/SocialReportStudio_Tutorial.gif)
+
+- 🎬 **[Download / Watch Full Narrated HD Video Tutorial (MP4, 2.2 MB)](docs/SocialReportStudio_Tutorial.mp4)**
+- ⬇️ **[Download Windows Installer & Portable ZIP (`v1.0.1`)](https://github.com/mohmdlj/social-report-studio/releases/tag/v1.0.1)**
+
 ## Features
 - **No coding or terminal required** — double-click `SocialReportStudio.exe` (portable ZIP) or install with `SocialReportStudio-Setup.exe`.
 - **Instagram Login Manager** — sign in once through a real visible Chrome/Edge window (2FA supported). Sessions stay saved locally under `%LOCALAPPDATA%\SocialReportStudio\sessions\`.
